@@ -1,0 +1,3142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haken (派遣) Requirement v3 — Donpisha AI (ドンピシャ AI)</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23111820'/%3E%3Cpath d='M10 10H20.5C26.85 10 31 14.1 31 20C31 25.9 26.85 30 20.5 30H10V25.2H20.1C23.8 25.2 26 23.15 26 20C26 16.85 23.8 14.8 20.1 14.8H10V10Z' fill='%23FFF'/%3E%3Cpath d='M10 14.5L18.5 20L10 25.5V14.5Z' fill='%23D62828'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/app-shell.css" />
+  <style>
+    .page-content {
+      padding: 24px 28px 48px;
+      max-width: 1420px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .nav-subitem.active-sub {
+      background: var(--brand-crimson-soft);
+      color: var(--brand-crimson);
+      font-weight: 700;
+    }
+
+    .nav-subitem.active-sub svg.sub-icon,
+    .nav-subitem.active-sub .nav-sub-count {
+      color: var(--brand-crimson);
+      opacity: 1;
+    }
+
+    /* Version Switcher Pill */
+    .version-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .ver-link {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3.5px 9px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      color: var(--ink-muted);
+      transition: all var(--t-fast);
+    }
+
+    .ver-link:hover {
+      color: var(--ink-primary);
+    }
+
+    .ver-link.active {
+      background: var(--surface-obsidian);
+      color: #fff;
+    }
+
+    /* Step Wizard Header */
+    .wizard-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .wizard-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      transition: all var(--t-fast);
+    }
+
+    .back-link:hover {
+      border-color: var(--brand-crimson);
+      color: var(--brand-crimson);
+    }
+
+    .model-context-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-crimson-soft);
+      border: 1px solid var(--brand-crimson-border);
+      color: var(--brand-crimson);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .model-context-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-crimson);
+    }
+
+    .wizard-steps {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .wiz-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transition: all var(--t-fast);
+    }
+
+    .wiz-pill:hover {
+      color: var(--ink-primary);
+    }
+
+    .wiz-pill.active {
+      background: var(--surface-obsidian);
+      color: #fff;
+    }
+
+    .wiz-pill.done {
+      background: var(--status-success-bg);
+      color: var(--status-success);
+    }
+
+    .wiz-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    /* 3-Step Contextual Guide Strip (Black -> Kobe Crimson Transformation) */
+    .steps-strip {
+      background: linear-gradient(100deg, #0D1218 0%, #15171F 34%, #5C1317 72%, #B81D24 92%, #D62828 100%);
+      color: var(--ink-on-dark);
+      border-radius: var(--radius-xl);
+      padding: 20px 24px;
+      border: 1px solid rgba(214, 40, 40, 0.32);
+      box-shadow: 0 10px 26px -14px rgba(13, 18, 24, 0.45);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .steps-strip::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14), transparent 70%);
+      pointer-events: none;
+    }
+
+    .how-step {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .how-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FEE2E2;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .how-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 3px;
+    }
+
+    .how-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.80);
+    }
+
+    /* ==================== STAGE 1: INLINE-EDITABLE TABLE WORKSPACE ==================== */
+    .specs-panel {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+
+    .specs-head {
+      padding: 0;
+      border-bottom: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .set-name-row {
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface-card);
+    }
+
+    .set-name-field {
+      flex: 1;
+      min-width: 280px;
+      max-width: 580px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .set-name-field label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .set-name-input {
+      flex: 1;
+      min-width: 0;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      background: var(--surface-chrome);
+      color: var(--ink-primary);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all var(--t-fast);
+    }
+
+    .set-name-input:focus {
+      outline: none;
+      background: var(--surface-card);
+      border-color: var(--brand-crimson);
+      box-shadow: 0 0 0 3px var(--brand-crimson-glow);
+    }
+
+    .set-name-input.empty-warn {
+      border-color: var(--status-danger);
+      background: var(--brand-crimson-soft);
+    }
+
+    .set-name-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+      align-self: flex-end;
+      padding-bottom: 8px;
+    }
+
+    .set-badge-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-primary);
+    }
+
+    .specs-head-title {
+      padding: 13px 24px;
+      background: linear-gradient(100deg, #0D1218 0%, #191720 48%, #7C161B 85%, #B81D24 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .specs-head-title h3 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    .specs-head-title .count-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+
+    .count-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-crimson-soft);
+      color: var(--brand-crimson);
+    }
+
+    .specs-head-sub {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .specs-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-mini {
+      position: relative;
+      width: 205px;
+    }
+
+    .search-mini svg {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-mini input {
+      width: 100%;
+      height: 34px;
+      padding: 0 10px 0 30px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      background: var(--surface-chrome);
+      color: var(--ink-primary);
+      font-size: 12.5px;
+    }
+
+    .search-mini input:focus {
+      outline: none;
+      background: var(--surface-card);
+      border-color: var(--brand-crimson);
+      box-shadow: 0 0 0 3px var(--brand-crimson-glow);
+    }
+
+    .filter-mini {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-add-row-top {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--brand-crimson);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: var(--shadow-crimson);
+      transition: all var(--t-fast);
+      white-space: nowrap;
+    }
+
+    .btn-add-row-top:hover {
+      background: var(--brand-crimson-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Editable Enterprise Table */
+    .specs-table-wrap {
+      overflow-x: auto;
+    }
+
+    table.edit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 900px;
+    }
+
+    table.edit-table th {
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+      color: #8B1A1A;
+      background: #FDF2F2;
+      border-top: 1px solid rgba(214, 40, 40, 0.14);
+      border-bottom: 1px solid rgba(214, 40, 40, 0.18);
+      white-space: nowrap;
+    }
+
+    table.edit-table td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--surface-subtle);
+      vertical-align: middle;
+    }
+
+    table.edit-table tbody tr {
+      transition: background var(--t-fast);
+    }
+
+    table.edit-table tbody tr:hover {
+      background: #FCFBF9;
+    }
+
+    table.edit-table tbody tr:focus-within {
+      background: #FFFDFB;
+    }
+
+    table.edit-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .spec-code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: var(--surface-obsidian);
+      color: #fff;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    /* Seamless Inline Cell Controls */
+    .cell-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cell-input,
+    .cell-select {
+      width: 100%;
+      padding: 5.5px 8px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: border-color var(--t-fast), background var(--t-fast), box-shadow var(--t-fast);
+    }
+
+    .cell-input.title-input {
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 220px;
+    }
+
+    .cell-select.sub-select {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 3.5px 6px;
+    }
+
+    .cell-input.mono-date {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      width: 132px;
+    }
+
+    .cell-input:hover,
+    .cell-select:hover {
+      background: var(--surface-chrome);
+      border-color: var(--border-subtle);
+    }
+
+    .cell-input:focus,
+    .cell-select:focus {
+      outline: none;
+      background: var(--surface-card);
+      border-color: var(--brand-crimson);
+      box-shadow: 0 0 0 2.5px var(--brand-crimson-glow);
+    }
+
+    .cell-input.empty-warn {
+      border-color: var(--brand-crimson-border);
+      background: var(--brand-crimson-soft);
+    }
+
+    /* Inline Headcount Stepper */
+    .headcount-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-card);
+      border: 1px solid var(--border-default);
+    }
+
+    .hc-btn {
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-subtle);
+      color: var(--ink-primary);
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all var(--t-fast);
+    }
+
+    .hc-btn:hover {
+      background: var(--brand-crimson);
+      color: #fff;
+    }
+
+    .hc-val {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 0 7px;
+      color: var(--ink-primary);
+      min-width: 24px;
+      text-align: center;
+    }
+
+    /* Skills & JD Status Chip */
+    .detail-status-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all var(--t-fast);
+    }
+
+    .detail-status-chip.ready {
+      background: var(--status-success-bg);
+      color: var(--status-success);
+      border-color: rgba(15, 138, 95, 0.24);
+    }
+
+    .detail-status-chip.pending {
+      background: var(--status-warning-bg);
+      color: var(--status-warning);
+      border-color: rgba(194, 120, 3, 0.24);
+    }
+
+    .detail-status-chip:hover {
+      filter: brightness(0.95);
+    }
+
+    /* Row Actions */
+    .row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .spec-icon-btn {
+      width: 29px;
+      height: 29px;
+      border-radius: 7px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-card);
+      color: var(--ink-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all var(--t-fast);
+    }
+
+    .spec-icon-btn:hover {
+      border-color: var(--brand-crimson);
+      color: var(--brand-crimson);
+      background: var(--brand-crimson-soft);
+    }
+
+    .spec-icon-btn.danger:hover {
+      border-color: var(--status-danger);
+      color: var(--status-danger);
+      background: var(--status-danger-bg);
+    }
+
+    .spec-icon-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Quick Inline Add Row Bar under Table */
+    .add-row-bar {
+      padding: 10px 18px;
+      border-top: 1px dashed var(--border-default);
+      background: #FCFBF9;
+    }
+
+    .btn-inline-add-row {
+      width: 100%;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface-card);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all var(--t-fast);
+    }
+
+    .btn-inline-add-row:hover {
+      border-color: var(--brand-crimson);
+      color: var(--brand-crimson);
+      background: var(--brand-crimson-soft);
+    }
+
+    /* Empty State */
+    .specs-empty {
+      display: none;
+      padding: 44px 24px;
+      text-align: center;
+      color: var(--ink-secondary);
+    }
+
+    .specs-empty.show {
+      display: block;
+    }
+
+    .specs-empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+    }
+
+    /* List Footer Bar */
+    .specs-foot {
+      padding: 14px 24px;
+      border-top: 1px solid var(--surface-subtle);
+      background: var(--surface-chrome);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .specs-foot-meta {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .specs-foot-meta strong {
+      color: var(--ink-primary);
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ==================== STAGE 2: ADDITIONAL INFO (SKILLS & JD) ==================== */
+    .form-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--surface-subtle);
+      flex-wrap: wrap;
+    }
+
+    .card-title-row h3 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    .card-title-row .card-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .req {
+      color: var(--brand-crimson);
+      margin-left: 2px;
+    }
+
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      font-size: 13.5px;
+      transition: all var(--t-fast);
+    }
+
+    .textarea {
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
+      outline: none;
+      border-color: var(--brand-crimson);
+      box-shadow: 0 0 0 3px var(--brand-crimson-glow);
+    }
+
+    .stage2-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .role-rail {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+      position: sticky;
+      top: 82px;
+    }
+
+    .role-rail-head {
+      padding: 16px 18px 14px;
+      border-bottom: 1px solid var(--surface-subtle);
+      background: var(--surface-chrome);
+    }
+
+    .role-rail-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .role-rail-head h4 {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .rail-progress-text {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand-crimson);
+    }
+
+    .rail-progress-track {
+      height: 5px;
+      border-radius: var(--radius-pill);
+      background: var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .rail-progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--brand-crimson), #10B981);
+      transition: width var(--t-base);
+    }
+
+    .role-rail-list {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    .role-rail-item {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface-chrome);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: all var(--t-fast);
+    }
+
+    .role-rail-item:hover {
+      background: var(--surface-card);
+      border-color: var(--border-strong);
+    }
+
+    .role-rail-item.active {
+      background: var(--brand-crimson-soft);
+      border-color: var(--brand-crimson);
+      box-shadow: 0 0 0 3px var(--brand-crimson-glow);
+    }
+
+    .role-rail-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .role-rail-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .role-rail-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .role-rail-foot {
+      padding: 11px 14px;
+      border-top: 1px solid var(--surface-subtle);
+      background: var(--surface-chrome);
+    }
+
+    .btn-rail-util {
+      width: 100%;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-card);
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all var(--t-fast);
+    }
+
+    .btn-rail-util:hover {
+      border-color: var(--brand-crimson);
+      color: var(--brand-crimson);
+      background: var(--brand-crimson-soft);
+    }
+
+    .active-role-banner {
+      padding: 13px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-obsidian);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .active-role-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: #FCA5A5;
+      margin-bottom: 3px;
+    }
+
+    .active-role-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .active-role-sub {
+      font-size: 12px;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .role-nav-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-dark-ghost {
+      height: 31px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--t-fast);
+    }
+
+    .btn-dark-ghost:hover:not(:disabled) {
+      background: var(--brand-crimson);
+      border-color: var(--brand-crimson);
+    }
+
+    .btn-dark-ghost:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Skills Chip Builder & Autofill Autocomplete */
+    .skill-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .skill-autocomplete {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .skill-autocomplete .input {
+      width: 100%;
+    }
+
+    .skill-ac-panel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: var(--surface-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 14px 36px rgba(13, 18, 24, 0.14), 0 2px 8px rgba(13, 18, 24, 0.06);
+      overflow: hidden;
+    }
+
+    .skill-ac-panel.open {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .skill-ac-head {
+      padding: 8px 10px;
+      background: var(--surface-chrome);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .skill-ac-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .skill-ac-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3.5px 8.5px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all var(--t-fast);
+    }
+
+    .skill-ac-tab:hover {
+      background: var(--surface-subtle);
+      color: var(--ink-primary);
+    }
+
+    .skill-ac-tab.active {
+      background: var(--surface-obsidian);
+      color: #fff;
+    }
+
+    .skill-ac-count {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .skill-ac-list {
+      max-height: 290px;
+      overflow-y: auto;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .skill-ac-group {
+      padding: 7px 9px 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .skill-ac-group:not(:first-child) {
+      margin-top: 4px;
+      border-top: 1px solid var(--surface-subtle);
+      padding-top: 9px;
+    }
+
+    .skill-ac-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: left;
+      padding: 7.5px 10px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background var(--t-fast);
+    }
+
+    .skill-ac-item:hover,
+    .skill-ac-item.active {
+      background: var(--brand-crimson-soft);
+      color: var(--brand-crimson);
+    }
+
+    .skill-ac-item.added {
+      opacity: 0.62;
+    }
+
+    .skill-ac-item mark {
+      background: rgba(214, 40, 40, 0.16);
+      color: var(--brand-crimson);
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+
+    .skill-ac-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .skill-ac-cat {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+    }
+
+    .skill-ac-added-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--status-success);
+      background: var(--status-success-bg);
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+    }
+
+    .skill-ac-custom {
+      border-top: 1px dashed var(--border-subtle);
+      padding: 7px 10px;
+      background: var(--surface-chrome);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .skill-ac-custom-btn {
+      width: 100%;
+      border: 1px dashed var(--brand-crimson-border);
+      background: var(--brand-crimson-soft);
+      color: var(--brand-crimson);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .skill-ac-custom-btn:hover {
+      background: var(--brand-crimson);
+      color: #fff;
+      border-color: var(--brand-crimson);
+    }
+
+    .skill-ac-empty {
+      padding: 18px 12px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .selected-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      min-height: 30px;
+      padding-top: 4px;
+    }
+
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-crimson-soft);
+      border: 1px solid var(--brand-crimson-border);
+      color: var(--brand-crimson);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .skill-pill button {
+      border: none;
+      background: none;
+      color: var(--brand-crimson);
+      cursor: pointer;
+      padding: 0;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* JD Upload Dropzone */
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      background: var(--surface-chrome);
+      padding: 22px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--t-fast);
+    }
+
+    .dropzone:hover,
+    .dropzone.drag-over {
+      border-color: var(--brand-crimson);
+      background: var(--brand-crimson-soft);
+    }
+
+    .uploaded-file {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--status-success-bg);
+      border: 1px solid rgba(15, 138, 95, 0.25);
+      color: var(--status-success);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .uploaded-file.show {
+      display: flex;
+    }
+
+    /* Internal Approval Gate */
+    .approval-banner {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-chrome);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ==================== STAGE 3: REVIEW & SUBMIT ==================== */
+    .pane-hidden {
+      display: none !important;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .review-spec-card {
+      padding: 16px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-chrome);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .rev-kv label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .rev-kv div {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .rev-extra-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spec-meta-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .success-card {
+      text-align: center;
+      padding: 40px 24px;
+    }
+
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--status-success-bg);
+      color: var(--status-success);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+    }
+
+    /* Toast Undo Button */
+    .toast-undo {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FCA5A5;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+
+    .toast-undo:hover {
+      background: var(--brand-crimson);
+      border-color: var(--brand-crimson);
+      color: #fff;
+    }
+
+    @media (max-width: 1080px) {
+      .steps-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .stage2-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .role-rail {
+        position: static;
+      }
+
+      .review-spec-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .page-content {
+        padding: 16px;
+      }
+
+      .specs-head-title,
+      .set-name-row,
+      .specs-foot {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-header">
+        <a href="../dashboard/index.html" class="brand-lockup">
+          <svg class="brand-emblem" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#111820" />
+            <path
+              d="M10 10H20.5C26.85 10 31 14.1 31 20C31 25.9 26.85 30 20.5 30H10V25.2H20.1C23.8 25.2 26 23.15 26 20C26 16.85 23.8 14.8 20.1 14.8H10V10Z"
+              fill="#FFFFFF" />
+            <path d="M10 14.5L18.5 20L10 25.5V14.5Z" fill="#D62828" />
+          </svg>
+          <div class="brand-wordmark">
+            <span class="brand-name">DON<span>PISHA</span></span>
+            <span class="brand-ai-pill">AI</span>
+          </div>
+        </a>
+        <button type="button" id="collapseSidebarBtn" class="icon-btn" title="Toggle sidebar"
+          aria-label="Toggle sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect width="18" height="18" x="3" y="3" rx="2" />
+            <path d="M9 3v18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Enterprise Tenant Badge -->
+      <div class="tenant-pill">
+        <div class="tenant-avatar">K</div>
+        <div class="tenant-meta">
+          <div class="tenant-name">Kawasaki</div>
+          <div class="tenant-sub" data-i18n="tenantSub">Energy & Control Div.</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label" data-i18n="navSecWorkspace">Workspace</div>
+
+        <a href="../dashboard/index.html" class="nav-item" title="Dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect width="7" height="9" x="3" y="3" rx="1" />
+            <rect width="7" height="5" x="14" y="3" rx="1" />
+            <rect width="7" height="9" x="14" y="12" rx="1" />
+            <rect width="7" height="5" x="3" y="16" rx="1" />
+          </svg>
+          <span class="nav-label" data-i18n="navDashboard">Dashboard</span>
+        </a>
+
+        <button type="button" class="nav-item" data-toast-nav="Certified Profiles" title="Certified Profiles">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="m16 11 2 2 4-4" />
+          </svg>
+          <span class="nav-label" data-i18n="navCertified">Certified Profiles</span>
+          <span class="nav-badge crimson">18</span>
+        </button>
+
+        <!-- Expandable My Requirements Accordion -->
+        <div id="reqAccordion" class="nav-accordion open">
+          <button type="button" id="reqAccordionBtn" class="nav-item active" title="My Requirements">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6" />
+              <path d="M16 13H8" />
+              <path d="M16 17H8" />
+            </svg>
+            <span class="nav-label" data-i18n="navRequirements">My Requirements</span>
+            <span class="nav-badge">12</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="nav-submenu">
+            <div id="peopleAccordion" class="nav-sub-accordion open">
+              <div class="nav-sub-row">
+                <a href="./people.html" class="nav-subitem active-sub" title="People (10)">
+                  <svg class="sub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                  </svg>
+                  <span class="nav-sub-label" data-i18n="pillarPeople">People</span>
+                  <span class="nav-sub-count">10</span>
+                </a>
+                <button type="button" id="peopleAccordionBtn" class="nav-sub-chevron-btn"
+                  aria-label="Toggle People submenu" aria-expanded="true">
+                  <svg class="nav-sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              </div>
+              <div class="nav-sub-submenu">
+                <a href="./haken.html" class="nav-leaf-item" title="Haken (派遣)">
+                  <span class="nav-leaf-dot"></span>
+                  <span class="nav-leaf-label" data-i18n="navHaken">Haken</span>
+                  <span class="nav-sub-count">10</span>
+                </a>
+                <a href="./haken-v2.html" class="nav-leaf-item" title="Haken-v2 (派遣 V2)">
+                  <span class="nav-leaf-dot"></span>
+                  <span class="nav-leaf-label" data-i18n="navHakenV2">Haken-v2</span>
+                  <span class="nav-sub-count">10</span>
+                </a>
+                <a href="./haken-v3.html" class="nav-leaf-item active-leaf" title="Haken-v3 (派遣 V3)">
+                  <span class="nav-leaf-dot"></span>
+                  <span class="nav-leaf-label" data-i18n="navHakenV3">Haken-v3</span>
+                  <span class="nav-sub-count">10</span>
+                </a>
+                <a href="./haken-empty.html" class="nav-leaf-item" title="Haken-empty (初回画面)">
+                  <span class="nav-leaf-dot"></span>
+                  <span class="nav-leaf-label" data-i18n="navHakenEmpty">Haken-empty</span>
+                  <span class="nav-sub-count">0</span>
+                </a>
+                <a href="./recruitment-partner.html" class="nav-leaf-item" title="Recruitment Partner (採用パートナー)">
+                  <span class="nav-leaf-dot"></span>
+                  <span class="nav-leaf-label" data-i18n="navRecruitPartner">Recruitment Partner</span>
+                  <span class="nav-sub-count">0</span>
+                </a>
+              </div>
+            </div>
+            <a href="../dashboard/index.html" class="nav-subitem" title="Project (1)">
+              <svg class="sub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+              </svg>
+              <span class="nav-sub-label" data-i18n="pillarProject">Project</span>
+              <span class="nav-sub-count">1</span>
+            </a>
+            <a href="../dashboard/index.html" class="nav-subitem" title="Product (0)">
+              <svg class="sub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="14" x="2" y="3" rx="2" />
+                <line x1="8" x2="16" y1="21" y2="21" />
+                <line x1="12" x2="12" y1="17" y2="21" />
+              </svg>
+              <span class="nav-sub-label" data-i18n="pillarProduct">Product</span>
+              <span class="nav-sub-count">0</span>
+            </a>
+            <a href="../dashboard/index.html" class="nav-subitem" title="Partner (1)">
+              <svg class="sub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z" />
+              </svg>
+              <span class="nav-sub-label" data-i18n="pillarPartner">Partner</span>
+              <span class="nav-sub-count">1</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-section-label" data-i18n="navSecOps">Operations</div>
+
+        <button type="button" class="nav-item" data-toast-nav="My Interviews" title="My Interviews">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect width="18" height="18" x="3" y="4" rx="2" />
+            <path d="M16 2v4" />
+            <path d="M8 2v4" />
+            <path d="M3 10h18" />
+          </svg>
+          <span class="nav-label" data-i18n="navInterviews">My Interviews</span>
+          <span class="nav-badge">3</span>
+        </button>
+
+        <button type="button" class="nav-item" data-toast-nav="My Resources" title="My Resources">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span class="nav-label" data-i18n="navResources">My Resources</span>
+          <span class="nav-badge">14</span>
+        </button>
+
+        <button type="button" class="nav-item" data-toast-nav="My Reports" title="My Reports">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3v18h18" />
+            <path d="m19 9-5 5-4-4-3 3" />
+          </svg>
+          <span class="nav-label" data-i18n="navReports">My Reports</span>
+        </button>
+
+        <button type="button" class="nav-item" data-toast-nav="Upload Link Vault" title="Upload Link">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" x2="12" y1="3" y2="15" />
+          </svg>
+          <span class="nav-label" data-i18n="navUpload">Upload Link</span>
+        </button>
+
+        <div class="nav-section-label" data-i18n="navSecOrg">Organization</div>
+
+        <button type="button" class="nav-item" data-toast-nav="Organization & RBAC" title="Organization">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 21h18" />
+            <path d="M5 21V7l8-4v18" />
+            <path d="M19 21V11l-6-4" />
+          </svg>
+          <span class="nav-label" data-i18n="navOrg">Organization</span>
+        </button>
+
+        <button type="button" class="nav-item" data-toast-nav="About Donpisha AI" title="About Donpisha">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 16v-4" />
+            <path d="M12 8h.01" />
+          </svg>
+          <span class="nav-label" data-i18n="navAbout">About Donpisha</span>
+        </button>
+      </nav>
+
+      <!-- Kobe Support Desk Card -->
+      <div class="sidebar-desk-card">
+        <div class="desk-top"><span class="desk-dot"></span><span>KOBE ENTERPRISE DESK</span></div>
+        <p class="desk-text" data-i18n="deskText">Dedicated iTechJapan delivery lead online for Kawasaki.</p>
+        <button type="button" class="desk-btn" data-toast-nav="Sales Sync Booking" data-i18n="deskBtn">Book 15-min Sales
+          Sync</button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN COLUMN ==================== -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+          </button>
+          <h1 class="topbar-title" data-i18n="topbarTitle">Haken (派遣) Requirement</h1>
+          <span class="topbar-tz">PEOPLE · HAKEN V3</span>
+        </div>
+
+        <div class="topbar-right">
+          <div class="version-switch" aria-label="Switch mockup version">
+            <a href="./haken.html" class="ver-link">V1</a>
+            <a href="./haken-v2.html" class="ver-link">V2</a>
+            <a href="./haken-v3.html" class="ver-link active">V3 · Table</a>
+          </div>
+
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+          </div>
+
+          <div class="popover-wrap">
+            <button type="button" id="profileBtn" class="profile-trigger">
+              <div class="profile-avatar">AO</div>
+              <div class="profile-meta">
+                <span class="profile-name">Aota</span>
+                <span class="profile-role">Client Approver</span>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                style="color:var(--ink-muted)">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div id="profileDropdown" class="dropdown-panel compact">
+              <div class="menu-list">
+                <a href="../dashboard/index.html" class="menu-action" data-i18n="navDashboard">Dashboard</a>
+                <a href="./index.html" class="menu-action" data-i18n="viewAllPeople">All People Requests</a>
+                <div class="menu-sep"></div>
+                <a href="../login/" class="menu-action danger" data-i18n="menuLogout">Sign out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="wizard-head">
+          <div class="wizard-head-left">
+            <a href="../dashboard/index.html" class="back-link" data-i18n="backDashboard">← Back to Dashboard</a>
+            <span class="model-context-pill">
+              <span class="model-context-dot"></span>
+              <span data-i18n="hakenPill">People · Haken (派遣)</span>
+            </span>
+          </div>
+          <!-- 3-Page Flow: 01 Editable Table -> 02 Skills & JD Details -> 03 Review & Submit -->
+          <div class="wizard-steps">
+            <button type="button" id="wizStep1" class="wiz-pill active"><span class="wiz-num">01</span> <span
+                data-i18n="step1Tab">Role Specifications</span></button>
+            <button type="button" id="wizStep2" class="wiz-pill"><span class="wiz-num">02</span> <span
+                data-i18n="step2Tab">Skills & JD Details</span></button>
+            <button type="button" id="wizStep3" class="wiz-pill"><span class="wiz-num">03</span> <span
+                data-i18n="step3Tab">Review & Submit</span></button>
+          </div>
+        </div>
+
+        <!-- ==================== PAGE 1: INLINE-EDITABLE SPECIFICATIONS TABLE ==================== -->
+        <div id="step1Pane" style="display:flex;flex-direction:column;gap:18px;">
+
+          <!-- 3-Step Usage Guide Strip (Black -> Red Gradient) -->
+          <section class="steps-strip" aria-label="How to create and submit a Haken requirement set">
+            <div class="how-step">
+              <div class="how-num">01</div>
+              <div>
+                <div class="how-title" data-i18n="how1Title">Name Your Set &amp; Edit Roles</div>
+                <div class="how-desc" data-i18n="how1Desc">Enter a Set Name, edit role titles, engineers, experience, duration, and start date inline, or click Add New for more rows.</div>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="how-num">02</div>
+              <div>
+                <div class="how-title" data-i18n="how2Title">Configure Work Mode, Skills &amp; JD</div>
+                <div class="how-desc" data-i18n="how2Desc">Set work mode and language level, search &amp; add primary technical skills, and add job descriptions or attach a JD PDF.</div>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="how-num">03</div>
+              <div>
+                <div class="how-title" data-i18n="how3Title">Review &amp; Submit to Kobe Desk</div>
+                <div class="how-desc" data-i18n="how3Desc">Verify every role specification in one summary and submit directly to iTechJapan for 7-layer AI matching &amp; shortlists.</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Editable Role & Division Specifications Table Panel -->
+          <section class="specs-panel" aria-label="Editable Role and Division Specifications Table">
+            <div class="specs-head">
+              <div class="specs-head-title">
+                <h3 data-i18n="listTitle">Create New Set</h3>
+                <span id="specsCountPill" class="count-pill">2 roles · 5 engineers</span>
+              </div>
+
+              <div class="set-name-row">
+                <div class="set-name-field">
+                  <label for="setNameInput"><span data-i18n="lblSetName">Set Name</span> <span
+                      class="req">*</span></label>
+                  <input id="setNameInput" type="text" class="set-name-input"
+                    value="Q2 2027 Kawasaki Energy & Control Set"
+                    placeholder="e.g., Q2 2027 Kawasaki Energy & Control Hiring Set" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline Editable Table -->
+            <div class="specs-table-wrap">
+              <table class="edit-table">
+                <thead>
+                  <tr>
+                    <th style="width:96px;">ID</th>
+                    <th style="min-width:260px;">Role Title *</th>
+                    <th style="width:120px;">Engineers *</th>
+                    <th style="width:185px;">Experience *</th>
+                    <th style="width:130px;">Duration *</th>
+                    <th style="width:146px;">Start Date *</th>
+                    <th style="width:136px;">Skills & JD</th>
+                    <th style="width:82px;text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="specsTableBody"></tbody>
+              </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="specsEmpty" class="specs-empty">
+              <div class="specs-empty-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 2v6h6" />
+                  <line x1="12" x2="12" y1="12" y2="18" />
+                  <line x1="9" x2="15" y1="15" y2="15" />
+                </svg>
+              </div>
+              <div id="emptyHeadline"
+                style="font-weight:700;font-size:14.5px;color:var(--ink-primary);margin-bottom:4px;">No Role & Division
+                Specifications yet</div>
+              <div id="emptySubline" style="font-size:12.5px;color:var(--ink-muted);">Click "Add New" below to insert a
+                new editable row directly into the table.</div>
+            </div>
+
+            <!-- Panel Action Footer -->
+            <div class="specs-foot">
+              <div class="specs-foot-meta">
+                <button type="button" id="addRowFootBtn" class="btn-add-row-top">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="12" x2="12" y1="5" y2="19" />
+                    <line x1="5" x2="19" y1="12" y2="12" />
+                  </svg>
+                  <span data-i18n="btnAddRoleNew">Add New</span>
+                </button>
+              </div>
+              <div class="form-footer-right">
+                <button type="button" id="saveDraftBtn" class="btn-outline" data-i18n="btnSaveDraft">Save as
+                  Draft</button>
+                <button type="button" id="goStage2Btn" class="btn-obsidian">
+                  <span id="goStage2BtnLabel">Next →</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ==================== PAGE 2: ADDITIONAL INFORMATION (TECHNICAL SKILLS & JD) ==================== -->
+        <div id="step2Pane" class="pane-hidden">
+          <div class="stage2-layout">
+            <!-- Left: Added Role Selector Rail -->
+            <aside class="role-rail" aria-label="Select role to add details">
+              <div class="role-rail-head">
+                <div class="role-rail-head-top">
+                  <h4 data-i18n="railTitle">Roles to Configure</h4>
+                  <span id="railProgressText" class="rail-progress-text">1 / 2 Complete</span>
+                </div>
+                <div id="railSetLabel"
+                  style="font-size:11.5px;font-weight:600;color:var(--ink-secondary);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                </div>
+                <div class="rail-progress-track">
+                  <div id="railProgressFill" class="rail-progress-fill" style="width:50%;"></div>
+                </div>
+              </div>
+
+              <div id="roleRailList" class="role-rail-list"></div>
+
+              <div class="role-rail-foot">
+                <button type="button" id="applyToAllBtn" class="btn-rail-util"
+                  title="Copy current role's Skills, JD & Notes to all other roles">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect width="14" height="14" x="8" y="8" rx="2" />
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                  </svg>
+                  <span data-i18n="btnCopyAll">Apply Current Details to All Roles</span>
+                </button>
+              </div>
+            </aside>
+
+            <!-- Right: Technical Skills & Job Description Editor -->
+            <section class="form-card">
+              <div class="active-role-banner">
+                <div>
+                  <div id="stage2RoleCode" class="active-role-kicker">HK-SPEC-01 · ROLE 1 OF 2</div>
+                  <div id="stage2RoleTitle" class="active-role-name">Senior SolidWorks & GD&T Mechanical Engineer</div>
+                  <div id="stage2RoleSub" class="active-role-sub">Energy Division 1 · Engineering Section 1 · 2
+                    Engineers · 18 Months · Kobe On-site (Hybrid)</div>
+                </div>
+                <div class="role-nav-btns">
+                  <button type="button" id="prevRoleBtn" class="btn-dark-ghost">← Prev Role</button>
+                  <button type="button" id="nextRoleBtn" class="btn-dark-ghost">Next Role →</button>
+                </div>
+              </div>
+
+              <div class="card-title-row">
+                <h3 data-i18n="sec2Title">2. Technical Skills & Job Description</h3>
+                <span class="card-hint" data-i18n="sec2Sub">Used by Donpisha AI for 7-layer matching</span>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="stage2Location"><span data-i18n="lblLocation">Work Mode</span> <span
+                      class="req">*</span></label>
+                  <select id="stage2Location" class="select">
+                    <option value="">Select Work Mode</option>
+                    <option value="On-site">On-site</option>
+                    <option value="Remote">Remote</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="Client-site">Client-site</option>
+                    <option value="Flexible">Flexible</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="stage2Language"><span data-i18n="lblLanguage">Language Requirement</span> <span
+                      class="req">*</span></label>
+                  <select id="stage2Language" class="select">
+                    <option value="English + Japanese (N2+)">English + Japanese (N2+)</option>
+                    <option value="Japanese Native / N1">Japanese Native / N1</option>
+                    <option value="English Technical">English Technical</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="skillInput"><span data-i18n="lblSkills">Primary Technical Skills</span> <span
+                    class="req">*</span></label>
+                <div class="skill-input-row">
+                  <div class="skill-autocomplete" id="skillAutocomplete">
+                    <input id="skillInput" class="input" type="text" autocomplete="off" role="combobox"
+                      aria-expanded="false" aria-controls="skillAcList" aria-autocomplete="list"
+                      placeholder="Search or type a skill (e.g., SolidWorks, Embedded C, SAP FICO)..." />
+                    <div id="skillAcPanel" class="skill-ac-panel" role="listbox">
+                      <div class="skill-ac-head">
+                        <div id="skillAcTabs" class="skill-ac-tabs"></div>
+                        <span id="skillAcCount" class="skill-ac-count">0 skills</span>
+                      </div>
+                      <div id="skillAcList" class="skill-ac-list"></div>
+                      <div id="skillAcCustom" class="skill-ac-custom pane-hidden"></div>
+                    </div>
+                  </div>
+                  <button type="button" id="addSkillBtn" class="btn-outline" style="height:41px;white-space:nowrap;">+
+                    Add Skill</button>
+                </div>
+                <div id="selectedSkills" class="selected-skills"></div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="reqJd"><span data-i18n="lblJd">Job Description</span> <span class="req">*</span></label>
+                  <textarea id="reqJd" rows="5" class="textarea"
+                    placeholder="Describe core engineering deliverables, CAD/PLC standards, team collaboration, and reporting structure..."></textarea>
+                </div>
+                <div class="field">
+                  <label for="reqNotes" data-i18n="lblNotes">Special Notes / Security Requirements</label>
+                  <textarea id="reqNotes" rows="5" class="textarea"
+                    placeholder="e.g., NDA required prior to CAD file access; bilingual weekly design reviews..."></textarea>
+                </div>
+              </div>
+
+              <div class="field">
+                <label data-i18n="lblAttachment">Supporting JD Document (PDF)</label>
+                <div id="jdDropzone" class="dropzone">
+                  <div style="font-weight:700;font-size:13.5px;margin-bottom:3px;">Click to attach Job Description PDF
+                  </div>
+                  <div style="font-size:12px;color:var(--ink-muted);">PDF or DOCX up to 20 MB · Automatically indexed by
+                    Donpisha AI</div>
+                </div>
+                <div id="uploadedFile" class="uploaded-file">
+                  <span id="uploadedFileName">📄 Kawasaki_EnergyDiv1_CAD_Engineer_JD.pdf (428 KB)</span>
+                  <button type="button" id="removeFileBtn"
+                    style="border:none;background:none;color:var(--status-success);font-weight:700;cursor:pointer;">Remove</button>
+                </div>
+              </div>
+
+              <div class="approval-banner">
+                <div>
+                  <div style="font-size:13px;font-weight:700;">Internal Client Approval Gate</div>
+                  <div style="font-size:12px;color:var(--ink-secondary);">Signed in as <strong>Aota (Client
+                      Approver)</strong> — submitting releases directly to iTechJapan Review (Step 2).</div>
+                </div>
+                <span class="nav-badge"
+                  style="background:var(--status-success-bg);color:var(--status-success);">Auto-Approved</span>
+              </div>
+
+              <div class="form-footer">
+                <button type="button" id="backToStage1Btn" class="btn-outline" data-i18n="btnBackStage1">← Back to
+                  Editable Table</button>
+                <div class="form-footer-right">
+                  <button type="button" id="saveDraftBtnStage2" class="btn-outline" data-i18n="btnSaveDraft">Save as
+                    Draft</button>
+                  <button type="button" id="goStage3Btn" class="btn-crimson" data-i18n="btnGoReview">Review Requirement
+                    →</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- ==================== PAGE 3: REVIEW & SUBMIT ==================== -->
+        <section id="step3Pane" class="form-card pane-hidden">
+          <div class="card-title-row">
+            <div>
+              <h3 id="reviewHeading">Review All Haken Specifications & JD Details Before Submitting</h3>
+              <span class="card-hint" id="reviewMetaHint">2 Role Specifications · 5 Engineers total</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span id="reviewSetPill" class="set-badge-inline"></span>
+              <span class="model-context-pill"><span class="model-context-dot"></span>People · Haken (派遣)</span>
+            </div>
+          </div>
+
+          <div id="reviewList" class="review-list"></div>
+
+          <div class="approval-banner">
+            <div>
+              <div style="font-size:13px;font-weight:700;">Internal Client Approval Gate</div>
+              <div style="font-size:12px;color:var(--ink-secondary);">Signed in as <strong>Aota (Client
+                  Approver)</strong> — submitting releases all roles directly to iTechJapan Review (Step 2).</div>
+            </div>
+            <span class="nav-badge"
+              style="background:var(--status-success-bg);color:var(--status-success);">Auto-Approved</span>
+          </div>
+
+          <div class="form-footer">
+            <button type="button" id="backToStage2Btn" class="btn-outline">← Back to Skills & JD</button>
+            <div class="form-footer-right">
+              <button type="button" id="saveDraftBtnStage3" class="btn-outline">Save as Draft</button>
+              <button type="button" id="submitFinalBtn" class="btn-crimson">Submit to iTechJapan (Step 1) →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== CONFIRMATION ==================== -->
+        <section id="step4Pane" class="form-card success-card pane-hidden">
+          <div class="success-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </div>
+          <div
+            style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--brand-crimson);margin-bottom:6px;"
+            id="issuedIdBadge">HK-2611-18 · STEP 1 COMPLETED</div>
+          <h2 style="margin:0 0 8px;font-size:22px;">Haken Requirements Submitted to iTechJapan</h2>
+          <p id="submittedSummaryText"
+            style="margin:0 auto 22px;max-width:540px;font-size:13.5px;color:var(--ink-secondary);line-height:1.55;">
+            Step 1 (Requirement Submitted) is complete. Donpisha AI and the Kobe delivery team are now running Step 2
+            (Review & Certified Sourcing).
+          </p>
+          <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+            <button type="button" id="addMoreAfterSubmitBtn" class="btn-outline">Back to Editable Table</button>
+            <a href="./detail.html?id=HK-2611-5&step=3" class="btn-crimson" style="text-decoration:none;">Open 6-Step
+              Requirement Workspace →</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastMessage">Done</span>
+    <button type="button" id="toastUndoBtn" class="toast-undo pane-hidden">Undo</button>
+  </div>
+
+  <script src="../js/skills-catalog.js"></script>
+  <script>
+    // =========================================================================
+    // Option Lists & State — V3 Inline-Editable Table + 3-Page Flow
+    // =========================================================================
+    const DIVISIONS = [
+      'Energy Division 1 · Engineering Section 1',
+      'Electrical Control Division · Control Section 2',
+      'Engineering Section 2'
+    ];
+    const EXPERIENCES = ['Junior (3+ Years)', 'Mid-Level (5+ Years)', 'Senior (10+ Years)'];
+    const DURATIONS = ['6 Months', '12 Months', '18 Months', '24 Months'];
+    const LOCATIONS = ['On-site', 'Remote', 'Hybrid', 'Client-site', 'Flexible'];
+    const LANGUAGES = ['English + Japanese (N2+)', 'Japanese Native / N1', 'English Technical'];
+
+    let nextSeq = 3;
+    let specs = [
+      {
+        id: 'HK-SPEC-01',
+        title: 'Senior SolidWorks & GD&T Mechanical Engineer',
+        division: 'Energy Division 1 · Engineering Section 1',
+        headcount: 2,
+        experience: 'Senior (10+ Years)',
+        duration: '18 Months',
+        startDate: '2027-04-01',
+        location: 'Hybrid',
+        language: 'English + Japanese (N2+)',
+        skills: ['SolidWorks', 'GD&T'],
+        jd: 'Lead 3D mechanical modeling, tolerance stack-up (GD&T), and rotating equipment drafting packages for Kawasaki Energy Division 1 turbine auxiliaries.',
+        notes: 'NDA sign-off required prior to CAD vault access. Weekly bilingual design reviews with Kobe engineering leads.',
+        jdFile: 'Kawasaki_EnergyDiv1_CAD_Engineer_JD.pdf (428 KB)'
+      },
+      {
+        id: 'HK-SPEC-02',
+        title: 'Turbine Control Firmware Engineer (PLC / C++)',
+        division: 'Electrical Control Division · Control Section 2',
+        headcount: 3,
+        experience: 'Mid-Level (5+ Years)',
+        duration: '12 Months',
+        startDate: '2027-05-01',
+        location: 'On-site',
+        language: 'English + Japanese (N2+)',
+        skills: ['Siemens PLC', 'FANUC'],
+        jd: '',
+        notes: '',
+        jdFile: ''
+      }
+    ];
+
+    let activeStage2Id = 'HK-SPEC-01';
+    let lastRemoved = null;
+    let currentStep = 1;
+    let toastTimer = null;
+
+    const I18N = {
+      en: {
+        tenantSub: 'Energy & Control Div.',
+        navSecWorkspace: 'Workspace',
+        navDashboard: 'Dashboard',
+        navCertified: 'Certified Profiles',
+        navRequirements: 'My Requirements',
+        pillarPeople: 'People',
+        navHaken: 'Haken',
+        navHakenV2: 'Haken-v2',
+        navHakenV3: 'Haken-v3',
+        navHakenEmpty: 'Haken-empty',
+        navRecruitPartner: 'Recruitment Partner',
+        pillarProject: 'Project',
+        pillarProduct: 'Product',
+        pillarPartner: 'Partner',
+        navSecOps: 'Operations',
+        navInterviews: 'My Interviews',
+        navResources: 'My Resources',
+        navReports: 'My Reports',
+        navUpload: 'Upload Link',
+        navSecOrg: 'Organization',
+        navOrg: 'Organization',
+        navAbout: 'About Donpisha',
+        deskText: 'Dedicated iTechJapan delivery lead online for Kawasaki.',
+        deskBtn: 'Book 15-min Sales Sync',
+        topbarTitle: 'Haken (派遣) Requirement',
+        viewAllPeople: 'All People Requests',
+        menuLogout: 'Sign out',
+        backDashboard: '← Back to Dashboard',
+        hakenPill: 'People · Haken (派遣)',
+        step1Tab: 'Role Specifications',
+        step2Tab: 'Skills & JD Details',
+        step3Tab: 'Review & Submit',
+        how1Title: 'Name Your Set & Edit Roles',
+        how1Desc: 'Enter a Set Name, edit role titles, engineers, experience, duration, and start date inline, or click Add New for more rows.',
+        how2Title: 'Configure Work Mode, Skills & JD',
+        how2Desc: 'Set work mode and language level, search & add primary technical skills, and add job descriptions or attach a JD PDF.',
+        how3Title: 'Review & Submit to Kobe Desk',
+        how3Desc: 'Verify every role specification in one summary and submit directly to iTechJapan for 7-layer AI matching & shortlists.',
+        listTitle: 'Create New Set',
+        lblSetName: 'Set Name',
+        btnAddRow: 'Add Role Row',
+        btnAddRoleNew: 'Add New',
+        btnSaveDraft: 'Save as Draft',
+        railTitle: 'Roles to Configure',
+        btnCopyAll: 'Apply Current Details to All Roles',
+        sec2Title: '2. Technical Skills & Job Description',
+        sec2Sub: 'Used by Donpisha AI for 7-layer matching',
+        lblDivision: 'Division / Section',
+        lblLocation: 'Work Mode',
+        lblLanguage: 'Language Requirement',
+        lblSkills: 'Primary Technical Skills',
+        lblJd: 'Job Description',
+        lblNotes: 'Special Notes / Security Requirements',
+        lblAttachment: 'Supporting JD Document (PDF)',
+        btnBackStage1: '← Back to Editable Table',
+        btnGoReview: 'Review Requirement →'
+      },
+      ja: {
+        tenantSub: 'エネルギー・電気制御事業部',
+        navSecWorkspace: 'ワークスペース',
+        navDashboard: 'ダッシュボード',
+        navCertified: '認定人材',
+        navRequirements: '案件管理',
+        pillarPeople: 'ピープル',
+        navHaken: '派遣 (Haken)',
+        navHakenV2: '派遣 v2 (Haken-v2)',
+        navHakenV3: '派遣 v3 (Haken-v3)',
+        navHakenEmpty: '派遣 (初回画面)',
+        navRecruitPartner: '採用パートナー',
+        pillarProject: 'プロジェクト',
+        pillarProduct: 'プロダクト',
+        pillarPartner: 'パートナー',
+        navSecOps: '運用・デリバリー',
+        navInterviews: '面談管理',
+        navResources: 'リソース管理',
+        navReports: 'レポート',
+        navUpload: 'アップロードリンク',
+        navSecOrg: '組織・ガイド',
+        navOrg: '組織管理',
+        navAbout: 'ドンピシャについて',
+        deskText: 'Kawasaki専任のiTechJapan担当がオンラインです。',
+        deskBtn: '営業担当と15分相談',
+        topbarTitle: '派遣 (Haken) 案件登録',
+        viewAllPeople: 'ピープル案件一覧',
+        menuLogout: 'ログアウト',
+        backDashboard: '← ダッシュボードへ戻る',
+        hakenPill: 'ピープル · 派遣 (Haken)',
+        step1Tab: '職種テーブル編集',
+        step2Tab: 'スキル・JD詳細',
+        step3Tab: '内容確認・送信',
+        how1Title: 'セット名を入力して職種を編集',
+        how1Desc: 'セット名を入力し、職種名・人数・経験・期間・開始日をテーブル上で直接編集、または「職種を追加」で行を追加します。',
+        how2Title: '勤務形態・スキル・JDを設定',
+        how2Desc: '勤務形態と言語要件を選択し、技術スキルを検索・追加して、業務内容や求人票PDFを登録します。',
+        how3Title: '内容確認・神戸デスクへ送信',
+        how3Desc: '全職種の要件をまとめて確認し、iTechJapanへ送信して7層AIマッチングと認定人材の提案を受け取ります。',
+        listTitle: '新規セット作成',
+        lblSetName: 'セット名',
+        btnAddRow: '行を追加',
+        btnAddRoleNew: '職種を追加',
+        btnSaveDraft: '下書き保存',
+        railTitle: '詳細入力する職種',
+        btnCopyAll: '現在の詳細を全職種へ適用',
+        sec2Title: '2. 技術スキル・業務内容 (JD)',
+        sec2Sub: 'Donpisha AIの7層マッチングに使用されます',
+        lblDivision: '事業部 / セクション',
+        lblLocation: '勤務形態',
+        lblLanguage: '言語要件',
+        lblSkills: '主要技術スキル',
+        lblJd: '業務内容 (Job Description)',
+        lblNotes: '特記事項・セキュリティ要件',
+        lblAttachment: '求人票・仕様書 (PDF)',
+        btnBackStage1: '← テーブルへ戻る',
+        btnGoReview: '内容を確認する →'
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function optionsHtml(list, selected) {
+      return list.map((opt) =>
+        `<option value="${escapeHtml(opt)}" ${opt === selected ? 'selected' : ''}>${escapeHtml(opt)}</option>`
+      ).join('');
+    }
+
+    function isRoleDetailed(s) {
+      return s.skills.length > 0 && s.jd.trim().length > 0;
+    }
+
+    function showToast(msg, allowUndo = false) {
+      const el = document.getElementById('toast');
+      const undoBtn = document.getElementById('toastUndoBtn');
+      document.getElementById('toastMessage').textContent = msg;
+      undoBtn.classList.toggle('pane-hidden', !allowUndo);
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('show');
+        if (!allowUndo) lastRemoved = null;
+      }, allowUndo ? 5000 : 3200);
+    }
+
+    document.getElementById('toastUndoBtn').addEventListener('click', () => {
+      if (!lastRemoved) return;
+      specs.splice(lastRemoved.index, 0, lastRemoved.item);
+      const restoredTitle = lastRemoved.item.title || lastRemoved.item.id;
+      lastRemoved = null;
+      renderAll();
+      showToast(`Restored "${restoredTitle}"`);
+    });
+
+    // Bilingual Switcher
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        document.documentElement.lang = lang;
+        const dict = I18N[lang];
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          if (dict[k]) el.textContent = dict[k];
+        });
+        document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    // =========================================================================
+    // Stage 1: Inline Editable Table Actions
+    // =========================================================================
+    function addBlankRow() {
+      const id = `HK-SPEC-${String(nextSeq++).padStart(2, '0')}`;
+      const newRow = {
+        id,
+        title: '',
+        division: DIVISIONS[0],
+        headcount: 1,
+        experience: 'Mid-Level (5+ Years)',
+        duration: '12 Months',
+        startDate: '2027-04-01',
+        location: '',
+        language: LANGUAGES[0],
+        skills: ['SolidWorks'],
+        jd: '',
+        notes: '',
+        jdFile: ''
+      };
+      specs.push(newRow);
+      renderAll();
+      const inp = document.getElementById(`title-${id}`);
+      if (inp) {
+        inp.focus();
+        inp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      showToast(`Added editable row ${id}`);
+    }
+
+    document.getElementById('addRowFootBtn').addEventListener('click', addBlankRow);
+
+    // Update a field directly in-place without re-rendering DOM (keeps focus & tab order intact)
+    window.updateCell = function (id, field, value, inputEl) {
+      const row = specs.find((s) => s.id === id);
+      if (!row) return;
+      row[field] = value;
+      if (field === 'title' && inputEl) {
+        inputEl.classList.toggle('empty-warn', value.trim().length === 0);
+      }
+      renderSummary();
+    };
+
+    window.adjustHeadcount = function (id, delta) {
+      const row = specs.find((s) => s.id === id);
+      if (!row) return;
+      row.headcount = Math.max(1, Math.min(50, row.headcount + delta));
+      const valEl = document.getElementById(`hc-${id}`);
+      if (valEl) valEl.textContent = row.headcount;
+      renderSummary();
+    };
+
+    window.duplicateSpec = function (id) {
+      const idx = specs.findIndex((s) => s.id === id);
+      if (idx === -1) return;
+      const src = specs[idx];
+      const newId = `HK-SPEC-${String(nextSeq++).padStart(2, '0')}`;
+      const clone = { ...src, id: newId, skills: [...src.skills] };
+      specs.splice(idx + 1, 0, clone);
+      renderAll();
+      showToast(`Duplicated as ${newId}`);
+    };
+
+    window.removeSpec = function (id) {
+      const idx = specs.findIndex((s) => s.id === id);
+      if (idx === -1) return;
+      const [removed] = specs.splice(idx, 1);
+      lastRemoved = { item: removed, index: idx };
+      if (activeStage2Id === id && specs.length) {
+        activeStage2Id = specs[0].id;
+      }
+      renderAll();
+      showToast(`Removed ${removed.id}${removed.title ? ` (${removed.title})` : ''}`, true);
+    };
+
+    window.openRoleDetails = function (id) {
+      activeStage2Id = id;
+      openStage2();
+    };
+
+    // =========================================================================
+    // Stage 1 Rendering
+    // =========================================================================
+    function renderSummary() {
+      const totalRoles = specs.length;
+      const totalEng = specs.reduce((acc, s) => acc + s.headcount, 0);
+
+      document.getElementById('specsCountPill').textContent =
+        `${totalRoles} ${totalRoles === 1 ? 'role' : 'roles'} · ${totalEng} ${totalEng === 1 ? 'engineer' : 'engineers'}`;
+
+      const nextBtn = document.getElementById('goStage2Btn');
+      const nextLbl = document.getElementById('goStage2BtnLabel');
+      nextLbl.textContent = totalRoles ? 'Next →' : 'Add at least 1 Role Row';
+      nextBtn.disabled = totalRoles === 0;
+      nextBtn.style.opacity = totalRoles === 0 ? '0.5' : '1';
+      nextBtn.style.cursor = totalRoles === 0 ? 'not-allowed' : 'pointer';
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('specsTableBody');
+      const empty = document.getElementById('specsEmpty');
+
+      if (!specs.length) {
+        tbody.innerHTML = '';
+        empty.classList.add('show');
+        return;
+      }
+
+      empty.classList.remove('show');
+
+      tbody.innerHTML = specs.map((s) => {
+        const ready = isRoleDetailed(s);
+        const titleEmpty = !s.title.trim();
+        return `
+          <tr>
+            <td><span class="spec-code">${escapeHtml(s.id)}</span></td>
+            <td>
+              <input
+                id="title-${s.id}"
+                type="text"
+                class="cell-input title-input ${titleEmpty ? 'empty-warn' : ''}"
+                value="${escapeHtml(s.title)}"
+                placeholder="Enter requirement title..."
+                oninput="updateCell('${s.id}', 'title', this.value, this)"
+              />
+            </td>
+            <td>
+              <div class="headcount-stepper">
+                <button type="button" class="hc-btn" aria-label="Decrease engineers" onclick="adjustHeadcount('${s.id}', -1)">−</button>
+                <span class="hc-val" id="hc-${s.id}">${s.headcount}</span>
+                <button type="button" class="hc-btn" aria-label="Increase engineers" onclick="adjustHeadcount('${s.id}', 1)">+</button>
+              </div>
+            </td>
+            <td>
+              <select class="cell-select" aria-label="Experience Tier" onchange="updateCell('${s.id}', 'experience', this.value)">
+                ${optionsHtml(EXPERIENCES, s.experience)}
+              </select>
+            </td>
+            <td>
+              <select class="cell-select" aria-label="Expected Duration" onchange="updateCell('${s.id}', 'duration', this.value)">
+                ${optionsHtml(DURATIONS, s.duration)}
+              </select>
+            </td>
+            <td>
+              <input
+                type="date"
+                class="cell-input mono-date"
+                value="${escapeHtml(s.startDate)}"
+                aria-label="Expected Start Date"
+                onchange="updateCell('${s.id}', 'startDate', this.value)"
+              />
+            </td>
+            <td>
+              <button type="button" class="detail-status-chip ${ready ? 'ready' : 'pending'}" onclick="openRoleDetails('${s.id}')" title="Configure Technical Skills & Job Description">
+                ${ready ? `✓ ${s.skills.length} Skills · JD` : '+ Add Details'}
+              </button>
+            </td>
+            <td style="text-align:right;white-space:nowrap;">
+              <div class="row-actions">
+                <button type="button" class="spec-icon-btn" title="Duplicate row" onclick="duplicateSpec('${s.id}')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                </button>
+                <button type="button" class="spec-icon-btn danger" title="Remove row" onclick="removeSpec('${s.id}')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderSummary();
+      renderTable();
+      if (currentStep === 2) renderStage2();
+    }
+
+    // =========================================================================
+    // Stage 2: Technical Skills & Job Description (Per-Role Editor)
+    // =========================================================================
+    function getActiveStage2Role() {
+      if (!specs.length) return null;
+      let role = specs.find((s) => s.id === activeStage2Id);
+      if (!role) {
+        role = specs[0];
+        activeStage2Id = role.id;
+      }
+      return role;
+    }
+
+    function renderStage2Rail() {
+      const completed = specs.filter(isRoleDetailed).length;
+      const pct = specs.length ? Math.round((completed / specs.length) * 100) : 0;
+      document.getElementById('railProgressText').textContent = `${completed} / ${specs.length} Complete`;
+      document.getElementById('railProgressFill').style.width = `${pct}%`;
+      const setName = document.getElementById('setNameInput').value.trim() || 'Untitled Set';
+      document.getElementById('railSetLabel').textContent = `Set: ${setName}`;
+
+      document.getElementById('roleRailList').innerHTML = specs.map((s) => {
+        const active = s.id === activeStage2Id;
+        const ready = isRoleDetailed(s);
+        return `
+          <button type="button" class="role-rail-item ${active ? 'active' : ''}" onclick="selectStage2Role('${s.id}')">
+            <div class="role-rail-top">
+              <span class="spec-code">${escapeHtml(s.id)}</span>
+              <span class="detail-status-chip ${ready ? 'ready' : 'pending'}" style="pointer-events:none;padding:2px 8px;font-size:10.5px;">
+                ${ready ? '✓ Ready' : 'Pending'}
+              </span>
+            </div>
+            <div class="role-rail-title">${escapeHtml(s.title.trim() || 'Untitled Role Specification')}</div>
+            <div class="role-rail-meta">
+              <span>${s.headcount} ${s.headcount === 1 ? 'Eng' : 'Engs'} · ${s.skills.length} skills</span>
+              <span>${s.jdFile ? '📄 PDF' : s.duration}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderStage2Skills(role) {
+      const container = document.getElementById('selectedSkills');
+      container.innerHTML = role.skills.map((sk) => `
+        <span class="skill-pill">${escapeHtml(sk)} <button type="button" onclick="removeRoleSkill('${sk.replace(/'/g, "\\'")}')">×</button></span>
+      `).join('');
+    }
+
+    function renderStage2() {
+      const role = getActiveStage2Role();
+      if (!role) return;
+
+      const idx = specs.findIndex((s) => s.id === role.id);
+      document.getElementById('stage2RoleCode').textContent = `${role.id} · ROLE ${idx + 1} OF ${specs.length}`;
+      document.getElementById('stage2RoleTitle').textContent = role.title.trim() || 'Untitled Role Specification';
+      document.getElementById('stage2RoleSub').textContent =
+        `${role.headcount} ${role.headcount === 1 ? 'Engineer' : 'Engineers'} · ${role.experience} · ${role.duration} · ${role.location || 'Work Mode not set'} · ${role.language}`;
+
+      document.getElementById('prevRoleBtn').disabled = idx <= 0;
+      document.getElementById('nextRoleBtn').disabled = idx >= specs.length - 1;
+
+      document.getElementById('stage2Location').value = role.location || '';
+      document.getElementById('stage2Language').value = role.language || LANGUAGES[0];
+      renderStage2Skills(role);
+      document.getElementById('reqJd').value = role.jd || '';
+      document.getElementById('reqNotes').value = role.notes || '';
+
+      const dropzone = document.getElementById('jdDropzone');
+      const uploaded = document.getElementById('uploadedFile');
+      if (role.jdFile) {
+        dropzone.style.display = 'none';
+        uploaded.classList.add('show');
+        document.getElementById('uploadedFileName').textContent = `📄 ${role.jdFile}`;
+      } else {
+        dropzone.style.display = 'block';
+        uploaded.classList.remove('show');
+      }
+
+      renderStage2Rail();
+    }
+
+    window.selectStage2Role = function (id) {
+      activeStage2Id = id;
+      closeSkillDropdown();
+      renderStage2();
+    };
+
+    window.removeRoleSkill = function (skillName) {
+      const role = getActiveStage2Role();
+      if (!role) return;
+      role.skills = role.skills.filter((s) => s !== skillName);
+      renderStage2Skills(role);
+      renderStage2Rail();
+      renderTable();
+      if (skillAcPanel.classList.contains('open')) renderSkillDropdown();
+    };
+
+    // =========================================================================
+    // Skills Autofill / Autocomplete (Backed by canonical SKILLS_CATALOG)
+    // =========================================================================
+    const skillInputEl = document.getElementById('skillInput');
+    const skillAcWrap = document.getElementById('skillAutocomplete');
+    const skillAcPanel = document.getElementById('skillAcPanel');
+    const skillAcTabs = document.getElementById('skillAcTabs');
+    const skillAcCount = document.getElementById('skillAcCount');
+    const skillAcList = document.getElementById('skillAcList');
+    const skillAcCustom = document.getElementById('skillAcCustom');
+
+    let acDomainFilter = 'all';
+    let acVisibleItems = [];
+    let acHighlightedIdx = -1;
+
+    function highlightMatch(text, query) {
+      if (!query) return escapeHtml(text);
+      const lower = text.toLowerCase();
+      const idx = lower.indexOf(query.toLowerCase());
+      if (idx === -1) return escapeHtml(text);
+      return (
+        escapeHtml(text.slice(0, idx)) +
+        '<mark>' + escapeHtml(text.slice(idx, idx + query.length)) + '</mark>' +
+        escapeHtml(text.slice(idx + query.length))
+      );
+    }
+
+    function renderSkillDomainTabs() {
+      const domains = window.SKILL_DOMAINS || [{ code: 'all', label: 'All Skills' }];
+      skillAcTabs.innerHTML = domains.map((d) => `
+        <button type="button" class="skill-ac-tab ${acDomainFilter === d.code ? 'active' : ''}" data-domain="${d.code}">
+          ${escapeHtml(d.label)}
+        </button>
+      `).join('');
+      skillAcTabs.querySelectorAll('.skill-ac-tab').forEach((btn) => {
+        btn.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          acDomainFilter = btn.dataset.domain;
+          acHighlightedIdx = -1;
+          renderSkillDropdown();
+        });
+      });
+    }
+
+    function getFilteredSkills(query) {
+      const all = window.SKILLS_FLAT || [];
+      const q = query.trim().toLowerCase();
+
+      const domainFiltered = acDomainFilter === 'all'
+        ? all
+        : all.filter((s) => s.domainCode === acDomainFilter);
+
+      if (!q) return domainFiltered;
+
+      const scored = [];
+      for (const s of domainFiltered) {
+        const nameLower = s.name.toLowerCase();
+        let rank = -1;
+        if (nameLower === q) rank = 0;
+        else if (nameLower.startsWith(q)) rank = 1;
+        else if (nameLower.includes(q)) rank = 2;
+        else if (s.category.toLowerCase().includes(q) || s.domain.toLowerCase().includes(q)) rank = 3;
+        if (rank !== -1) scored.push({ item: s, rank });
+      }
+      scored.sort((a, b) => a.rank - b.rank || a.item.name.localeCompare(b.item.name));
+      return scored.map((x) => x.item);
+    }
+
+    function renderSkillDropdown() {
+      const role = getActiveStage2Role();
+      const selectedSet = new Set((role ? role.skills : []).map((s) => s.toLowerCase()));
+      const rawQuery = skillInputEl.value;
+      const q = rawQuery.trim();
+      const matches = getFilteredSkills(rawQuery);
+      const maxShown = q ? 80 : 120;
+      const sliced = matches.slice(0, maxShown);
+
+      renderSkillDomainTabs();
+      skillAcCount.textContent = matches.length > maxShown
+        ? `Showing ${maxShown} of ${matches.length}`
+        : `${matches.length} ${matches.length === 1 ? 'skill' : 'skills'}`;
+
+      acVisibleItems = [];
+
+      if (!sliced.length) {
+        skillAcList.innerHTML = `<div class="skill-ac-empty">No catalog skill matches "<strong>${escapeHtml(q)}</strong>". You can add it as a custom skill below.</div>`;
+      } else {
+        // Group by category while preserving order
+        const groups = new Map();
+        sliced.forEach((item) => {
+          const gKey = `${item.categoryCode} ${item.category}`;
+          if (!groups.has(gKey)) groups.set(gKey, { domain: item.domainShort, items: [] });
+          groups.get(gKey).items.push(item);
+        });
+
+        let html = '';
+        groups.forEach((groupObj, gTitle) => {
+          html += `<div class="skill-ac-group"><span>${escapeHtml(gTitle)}</span><span>${escapeHtml(groupObj.domain)}</span></div>`;
+          groupObj.items.forEach((item) => {
+            const idx = acVisibleItems.length;
+            acVisibleItems.push(item);
+            const isAdded = selectedSet.has(item.name.toLowerCase());
+            const isActive = idx === acHighlightedIdx;
+            html += `
+              <button type="button" class="skill-ac-item ${isActive ? 'active' : ''} ${isAdded ? 'added' : ''}" data-ac-idx="${idx}" role="option" aria-selected="${isActive}">
+                <span>${highlightMatch(item.name, q)}</span>
+                <span class="skill-ac-meta">
+                  ${isAdded ? '<span class="skill-ac-added-tag">✓ Added</span>' : `<span class="skill-ac-cat">${escapeHtml(item.category)}</span>`}
+                </span>
+              </button>
+            `;
+          });
+        });
+        skillAcList.innerHTML = html;
+
+        skillAcList.querySelectorAll('.skill-ac-item').forEach((btn) => {
+          btn.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            const item = acVisibleItems[Number(btn.dataset.acIdx)];
+            if (item) selectSkillFromDropdown(item.name);
+          });
+        });
+      }
+
+      // Custom skill fallback if typed text is not an exact match in the catalog
+      const exactExists = q && (window.SKILLS_FLAT || []).some((s) => s.name.toLowerCase() === q.toLowerCase());
+      const alreadyOnRole = q && selectedSet.has(q.toLowerCase());
+      if (q && !exactExists && !alreadyOnRole) {
+        skillAcCustom.classList.remove('pane-hidden');
+        skillAcCustom.innerHTML = `
+          <button type="button" class="skill-ac-custom-btn" id="acAddCustomBtn">
+            <span>+ Add "${escapeHtml(q)}" as custom skill</span>
+            <span style="font-family:var(--font-mono);font-size:10px;opacity:0.85;">ENTER</span>
+          </button>
+        `;
+        document.getElementById('acAddCustomBtn').addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          selectSkillFromDropdown(q);
+        });
+      } else {
+        skillAcCustom.classList.add('pane-hidden');
+        skillAcCustom.innerHTML = '';
+      }
+    }
+
+    function openSkillDropdown() {
+      if (!skillInputEl.value.trim()) {
+        closeSkillDropdown();
+        return;
+      }
+      skillAcPanel.classList.add('open');
+      skillInputEl.setAttribute('aria-expanded', 'true');
+      renderSkillDropdown();
+    }
+
+    function closeSkillDropdown() {
+      skillAcPanel.classList.remove('open');
+      skillInputEl.setAttribute('aria-expanded', 'false');
+      acHighlightedIdx = -1;
+    }
+
+    function selectSkillFromDropdown(skillName) {
+      addRoleSkill(skillName);
+      skillInputEl.value = '';
+      acDomainFilter = 'all';
+      closeSkillDropdown();
+      skillInputEl.focus();
+    }
+
+    function addRoleSkill(val) {
+      const role = getActiveStage2Role();
+      const clean = val.trim();
+      if (!role || !clean) return;
+      if (role.skills.some((s) => s.toLowerCase() === clean.toLowerCase())) {
+        showToast(`"${clean}" is already added`);
+        return;
+      }
+      role.skills.push(clean);
+      renderStage2Skills(role);
+      renderStage2Rail();
+      renderTable();
+      if (skillAcPanel.classList.contains('open')) renderSkillDropdown();
+    }
+
+    skillInputEl.addEventListener('focus', () => {
+      if (skillInputEl.value.trim()) {
+        openSkillDropdown();
+      }
+    });
+
+    skillInputEl.addEventListener('input', () => {
+      acHighlightedIdx = -1;
+      if (skillInputEl.value.trim()) {
+        openSkillDropdown();
+      } else {
+        closeSkillDropdown();
+      }
+    });
+
+    skillInputEl.addEventListener('keydown', (e) => {
+      const isOpen = skillAcPanel.classList.contains('open');
+      if (e.key === 'ArrowDown') {
+        if (!skillInputEl.value.trim()) return;
+        e.preventDefault();
+        if (!isOpen) openSkillDropdown();
+        if (acVisibleItems.length) {
+          acHighlightedIdx = (acHighlightedIdx + 1) % acVisibleItems.length;
+          renderSkillDropdown();
+          const activeBtn = skillAcList.querySelector('.skill-ac-item.active');
+          if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest' });
+        }
+      } else if (e.key === 'ArrowUp') {
+        if (!skillInputEl.value.trim()) return;
+        e.preventDefault();
+        if (!isOpen) openSkillDropdown();
+        if (acVisibleItems.length) {
+          acHighlightedIdx = acHighlightedIdx <= 0 ? acVisibleItems.length - 1 : acHighlightedIdx - 1;
+          renderSkillDropdown();
+          const activeBtn = skillAcList.querySelector('.skill-ac-item.active');
+          if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest' });
+        }
+      } else if (e.key === 'Escape') {
+        closeSkillDropdown();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (isOpen && acHighlightedIdx >= 0 && acVisibleItems[acHighlightedIdx]) {
+          selectSkillFromDropdown(acVisibleItems[acHighlightedIdx].name);
+        } else if (skillInputEl.value.trim()) {
+          selectSkillFromDropdown(skillInputEl.value);
+        }
+      }
+    });
+
+    document.getElementById('addSkillBtn').addEventListener('click', () => {
+      if (skillInputEl.value.trim()) {
+        selectSkillFromDropdown(skillInputEl.value);
+      } else {
+        closeSkillDropdown();
+        skillInputEl.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!skillAcWrap.contains(e.target) && e.target.id !== 'addSkillBtn') {
+        closeSkillDropdown();
+      }
+    });
+
+    document.getElementById('stage2Location').addEventListener('change', (e) => {
+      const role = getActiveStage2Role();
+      if (!role) return;
+      role.location = e.target.value;
+      renderStage2();
+    });
+
+    document.getElementById('stage2Language').addEventListener('change', (e) => {
+      const role = getActiveStage2Role();
+      if (!role) return;
+      role.language = e.target.value;
+      renderStage2();
+    });
+
+    document.getElementById('reqJd').addEventListener('input', (e) => {
+      const role = getActiveStage2Role();
+      if (!role) return;
+      role.jd = e.target.value;
+      renderStage2Rail();
+      renderTable();
+    });
+
+    document.getElementById('reqNotes').addEventListener('input', (e) => {
+      const role = getActiveStage2Role();
+      if (!role) return;
+      role.notes = e.target.value;
+    });
+
+    // Supporting JD Attachment
+    const jdDropzone = document.getElementById('jdDropzone');
+
+    function attachFileToActiveRole(fileName) {
+      const role = getActiveStage2Role();
+      if (!role) return;
+      role.jdFile = fileName;
+      renderStage2();
+      showToast(`Attached ${fileName} to ${role.id}`);
+    }
+
+    jdDropzone.addEventListener('click', () => {
+      const role = getActiveStage2Role();
+      if (!role) return;
+      const slug = (role.title || role.id).replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 32) || role.id;
+      attachFileToActiveRole(`Kawasaki_${slug}_JD.pdf (428 KB)`);
+    });
+
+    jdDropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      jdDropzone.classList.add('drag-over');
+    });
+    jdDropzone.addEventListener('dragleave', () => jdDropzone.classList.remove('drag-over'));
+    jdDropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      jdDropzone.classList.remove('drag-over');
+      const file = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) {
+        const kb = Math.max(1, Math.round(file.size / 1024));
+        attachFileToActiveRole(`${file.name} (${kb} KB)`);
+      }
+    });
+
+    document.getElementById('removeFileBtn').addEventListener('click', () => {
+      const role = getActiveStage2Role();
+      if (!role) return;
+      role.jdFile = '';
+      renderStage2();
+      showToast(`Removed JD attachment from ${role.id}`);
+    });
+
+    document.getElementById('prevRoleBtn').addEventListener('click', () => {
+      const idx = specs.findIndex((s) => s.id === activeStage2Id);
+      if (idx > 0) {
+        activeStage2Id = specs[idx - 1].id;
+        renderStage2();
+      }
+    });
+
+    document.getElementById('nextRoleBtn').addEventListener('click', () => {
+      const idx = specs.findIndex((s) => s.id === activeStage2Id);
+      if (idx < specs.length - 1) {
+        activeStage2Id = specs[idx + 1].id;
+        renderStage2();
+      }
+    });
+
+    document.getElementById('applyToAllBtn').addEventListener('click', () => {
+      const current = getActiveStage2Role();
+      if (!current) return;
+      specs.forEach((s) => {
+        if (s.id === current.id) return;
+        s.division = current.division;
+        s.location = current.location;
+        s.language = current.language;
+        s.skills = [...current.skills];
+        s.jd = current.jd;
+        s.notes = current.notes;
+        s.jdFile = current.jdFile;
+      });
+      renderSummary();
+      renderStage2();
+      renderTable();
+      showToast(`Applied ${current.id}'s Skills & JD details to all ${specs.length} roles`);
+    });
+
+    // =========================================================================
+    // 3-Page Wizard Navigation (Page 1 <-> Page 2 <-> Page 3 -> Submitted)
+    // =========================================================================
+    document.getElementById('setNameInput').addEventListener('input', (e) => {
+      e.target.classList.remove('empty-warn');
+    });
+
+    function getSetName() {
+      return document.getElementById('setNameInput').value.trim();
+    }
+
+    function validateTableBeforeAdvance() {
+      const setInput = document.getElementById('setNameInput');
+      if (!setInput.value.trim()) {
+        showStep(1);
+        setInput.classList.add('empty-warn');
+        setInput.focus();
+        showToast('Please enter a Set Name first');
+        return false;
+      }
+      if (!specs.length) {
+        showToast('Please add at least one Role row first');
+        return false;
+      }
+      const untitled = specs.find((s) => !s.title.trim());
+      if (untitled) {
+        showStep(1);
+        const inp = document.getElementById(`title-${untitled.id}`);
+        if (inp) {
+          inp.classList.add('empty-warn');
+          inp.focus();
+        }
+        showToast(`Please enter a Role Title for ${untitled.id}`);
+        return false;
+      }
+      return true;
+    }
+
+    function showStep(n) {
+      currentStep = n;
+      document.getElementById('step1Pane').classList.toggle('pane-hidden', n !== 1);
+      document.getElementById('step2Pane').classList.toggle('pane-hidden', n !== 2);
+      document.getElementById('step3Pane').classList.toggle('pane-hidden', n !== 3);
+      document.getElementById('step4Pane').classList.toggle('pane-hidden', n !== 4);
+
+      const p1 = document.getElementById('wizStep1');
+      const p2 = document.getElementById('wizStep2');
+      const p3 = document.getElementById('wizStep3');
+      p1.className = 'wiz-pill ' + (n === 1 ? 'active' : 'done');
+      p2.className = 'wiz-pill ' + (n === 2 ? 'active' : n > 2 ? 'done' : '');
+      p3.className = 'wiz-pill ' + (n === 3 ? 'active' : n > 3 ? 'done' : '');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openStage2() {
+      if (!validateTableBeforeAdvance()) return;
+      renderStage2();
+      showStep(2);
+    }
+
+    function openStage3() {
+      if (!validateTableBeforeAdvance()) return;
+      const totalEng = specs.reduce((acc, s) => acc + s.headcount, 0);
+      const setName = getSetName();
+      document.getElementById('reviewSetPill').textContent = `Set: ${setName}`;
+      document.getElementById('reviewMetaHint').textContent =
+        `${specs.length} ${specs.length === 1 ? 'Role Specification' : 'Role Specifications'} · ${totalEng} Engineers total`;
+
+      document.getElementById('reviewList').innerHTML = specs.map((s) => `
+        <div class="review-spec-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="spec-code">${escapeHtml(s.id)}</span>
+              <strong style="font-size:14.5px;color:var(--ink-primary);">${escapeHtml(s.title)}</strong>
+              <span class="count-pill">${s.headcount} ${s.headcount === 1 ? 'Engineer' : 'Engineers'}</span>
+            </div>
+            <button type="button" class="btn-outline" style="height:29px;font-size:11.5px;" onclick="openRoleDetails('${s.id}')">Edit Skills & JD</button>
+          </div>
+
+          <div class="review-spec-grid">
+            <div class="rev-kv"><label>Experience & Duration</label><div>${escapeHtml(s.experience)} · ${escapeHtml(s.duration)}</div></div>
+            <div class="rev-kv"><label>Expected Start</label><div style="font-family:var(--font-mono);">${escapeHtml(s.startDate)}</div></div>
+            <div class="rev-kv"><label>Work Mode & Language</label><div>${escapeHtml(s.location || 'Not set')} · ${escapeHtml(s.language)}</div></div>
+          </div>
+
+          <div class="rev-extra-box">
+            <div>
+              <span class="spec-meta-label" style="margin-bottom:6px;">Primary Technical Skills</span>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                ${s.skills.length
+          ? s.skills.map((sk) => `<span class="skill-pill">${escapeHtml(sk)}</span>`).join('')
+          : '<span style="font-size:12px;color:var(--ink-muted);">No skills specified yet</span>'}
+              </div>
+            </div>
+            <div class="grid-2" style="gap:12px;">
+              <div>
+                <span class="spec-meta-label">Job Description</span>
+                <div style="font-size:12.5px;color:var(--ink-secondary);line-height:1.5;">
+                  ${s.jd.trim() ? escapeHtml(s.jd) : '<em style="color:var(--ink-muted);">No description entered yet</em>'}
+                </div>
+              </div>
+              <div>
+                <span class="spec-meta-label">Special Notes & JD Attachment</span>
+                <div style="font-size:12.5px;color:var(--ink-secondary);line-height:1.5;margin-bottom:6px;">
+                  ${s.notes.trim() ? escapeHtml(s.notes) : '<em style="color:var(--ink-muted);">None</em>'}
+                </div>
+                ${s.jdFile
+          ? `<span class="detail-status-chip ready" style="pointer-events:none;">📄 ${escapeHtml(s.jdFile)}</span>`
+          : '<span style="font-size:11.5px;color:var(--ink-muted);">No PDF attached</span>'}
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      showStep(3);
+    }
+
+    document.getElementById('goStage2Btn').addEventListener('click', openStage2);
+    document.getElementById('wizStep1').addEventListener('click', () => showStep(1));
+    document.getElementById('wizStep2').addEventListener('click', openStage2);
+    document.getElementById('wizStep3').addEventListener('click', openStage3);
+    document.getElementById('backToStage1Btn').addEventListener('click', () => showStep(1));
+    document.getElementById('goStage3Btn').addEventListener('click', openStage3);
+    document.getElementById('backToStage2Btn').addEventListener('click', openStage2);
+
+    const draftMsg = () => {
+      const setName = getSetName() || 'Untitled Set';
+      showToast(`Saved "${setName}" (${specs.length} roles) as Draft`);
+    };
+    document.getElementById('saveDraftBtn').addEventListener('click', draftMsg);
+    document.getElementById('saveDraftBtnStage2').addEventListener('click', draftMsg);
+    document.getElementById('saveDraftBtnStage3').addEventListener('click', draftMsg);
+
+    document.getElementById('submitFinalBtn').addEventListener('click', () => {
+      const totalEng = specs.reduce((acc, s) => acc + s.headcount, 0);
+      const setName = getSetName() || 'Haken Set';
+      document.getElementById('issuedIdBadge').textContent = `HK-2611-18 · ${setName.toUpperCase()} · ${specs.length} ROLES`;
+      document.getElementById('submittedSummaryText').textContent =
+        `Set "${setName}" with ${specs.length} Haken specification(s) totaling ${totalEng} engineers (with Technical Skills & JD details) has been submitted to iTechJapan Review (Step 2).`;
+      showStep(4);
+      showToast(`Submitted "${setName}" (${specs.length} roles) to iTechJapan`);
+    });
+
+    document.getElementById('addMoreAfterSubmitBtn').addEventListener('click', () => showStep(1));
+
+    // Shell Controls
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    document.getElementById('collapseSidebarBtn').addEventListener('click', () => sidebar.classList.toggle('collapsed'));
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => { sidebar.classList.add('mobile-open'); backdrop.classList.add('open'); });
+    backdrop.addEventListener('click', () => { sidebar.classList.remove('mobile-open'); backdrop.classList.remove('open'); });
+    document.getElementById('reqAccordionBtn').addEventListener('click', () => document.getElementById('reqAccordion').classList.toggle('open'));
+
+    document.getElementById('peopleAccordionBtn').addEventListener('click', () => {
+      const acc = document.getElementById('peopleAccordion');
+      const isOpen = acc.classList.toggle('open');
+      document.getElementById('peopleAccordionBtn').setAttribute('aria-expanded', String(isOpen));
+    });
+
+    const profileDropdown = document.getElementById('profileDropdown');
+    document.getElementById('profileBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      profileDropdown.classList.toggle('open');
+    });
+    document.addEventListener('click', () => profileDropdown.classList.remove('open'));
+
+    document.querySelectorAll('[data-toast-nav]').forEach((btn) => {
+      btn.addEventListener('click', () => showToast(`${btn.dataset.toastNav} — ready to design as the next mockup screen`));
+    });
+
+    const initialSetParam = new URLSearchParams(window.location.search).get('set');
+    if (initialSetParam && initialSetParam.trim()) {
+      document.getElementById('setNameInput').value = initialSetParam.trim();
+    }
+
+    renderAll();
+  </script>
+</body>
+
+</html>

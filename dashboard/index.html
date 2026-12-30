@@ -1309,17 +1309,36 @@
           </button>
           <div class="nav-submenu">
             <div id="peopleAccordion" class="nav-sub-accordion open">
-              <button type="button" id="peopleAccordionBtn" class="nav-subitem nav-sub-toggle" title="People (10)" aria-expanded="true">
-                <svg class="sub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-                <span class="nav-sub-label" data-i18n="pillarPeople">People</span>
-                <span class="nav-sub-count">10</span>
-                <svg class="nav-sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-              </button>
+              <div class="nav-sub-row">
+                <a href="../people/people.html" class="nav-subitem" title="People (10)">
+                  <svg class="sub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                  <span class="nav-sub-label" data-i18n="pillarPeople">People</span>
+                  <span class="nav-sub-count">10</span>
+                </a>
+                <button type="button" id="peopleAccordionBtn" class="nav-sub-chevron-btn" aria-label="Toggle People submenu" aria-expanded="true">
+                  <svg class="nav-sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
               <div class="nav-sub-submenu">
                 <a href="../people/haken.html" class="nav-leaf-item" title="Haken (派遣)">
                   <span class="nav-leaf-dot"></span>
                   <span class="nav-leaf-label" data-i18n="navHaken">Haken</span>
                   <span class="nav-sub-count">10</span>
+                </a>
+                <a href="../people/haken-v2.html" class="nav-leaf-item" title="Haken-v2 (派遣 V2)">
+                  <span class="nav-leaf-dot"></span>
+                  <span class="nav-leaf-label" data-i18n="navHakenV2">Haken-v2</span>
+                  <span class="nav-sub-count">10</span>
+                </a>
+                <a href="../people/haken-v3.html" class="nav-leaf-item" title="Haken-v3 (派遣 V3)">
+                  <span class="nav-leaf-dot"></span>
+                  <span class="nav-leaf-label" data-i18n="navHakenV3">Haken-v3</span>
+                  <span class="nav-sub-count">10</span>
+                </a>
+                <a href="../people/haken-empty.html" class="nav-leaf-item" title="Haken-empty (初回画面)">
+                  <span class="nav-leaf-dot"></span>
+                  <span class="nav-leaf-label" data-i18n="navHakenEmpty">Haken-empty</span>
+                  <span class="nav-sub-count">0</span>
                 </a>
                 <a href="../people/recruitment-partner.html" class="nav-leaf-item" title="Recruitment Partner (採用パートナー)">
                   <span class="nav-leaf-dot"></span>
@@ -2242,6 +2261,9 @@
         filterAll: 'All 4P',
         pillarPeople: 'People',
         navHaken: 'Haken',
+        navHakenV2: 'Haken-v2',
+        navHakenV3: 'Haken-v3',
+        navHakenEmpty: 'Haken-empty',
         navRecruitPartner: 'Recruitment Partner',
         pillarProject: 'Project',
         pillarProduct: 'Product',
@@ -2302,6 +2324,9 @@
         filterAll: 'すべて',
         pillarPeople: 'ピープル',
         navHaken: '派遣 (Haken)',
+        navHakenV2: '派遣 v2 (Haken-v2)',
+        navHakenV3: '派遣 v3 (Haken-v3)',
+        navHakenEmpty: '派遣 (初回画面)',
         navRecruitPartner: '採用パートナー',
         pillarProject: 'プロジェクト',
         pillarProduct: 'プロダクト',

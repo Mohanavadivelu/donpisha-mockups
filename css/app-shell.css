@@ -359,6 +359,40 @@ body {
   margin-bottom: 2px;
 }
 
+.nav-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-sub-row .nav-subitem {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.nav-sub-chevron-btn {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--ink-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+
+.nav-sub-chevron-btn:hover {
+  background: var(--surface-subtle);
+  color: var(--ink-primary);
+}
+
+.sidebar.collapsed .nav-sub-chevron-btn {
+  display: none;
+}
+
 .nav-sub-chevron {
   width: 13px;
   height: 13px;

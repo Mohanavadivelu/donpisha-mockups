@@ -485,11 +485,18 @@
       background: var(--surface-chrome);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 16px 18px;
+      padding: 0;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 13px;
       transition: border-color var(--t-fast), box-shadow var(--t-fast), background var(--t-fast), transform var(--t-fast);
+    }
+
+    .spec-card-body {
+      padding: 14px 16px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .spec-card:hover {
@@ -516,9 +523,63 @@
 
     .spec-card-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      padding: 7px 14px;
+      background: linear-gradient(90deg, var(--brand-crimson) 0%, #B91C1C 100%);
+      border-bottom: 1px solid rgba(139, 21, 21, 0.25);
+    }
+
+    .spec-card-top .spec-code {
+      background: rgba(13, 18, 24, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 6.5px;
+    }
+
+    .spec-card-top .detail-status-chip {
+      font-size: 10.5px;
+      padding: 2px 8px;
+    }
+
+    .spec-card-top .detail-status-chip.ready {
+      background: #ECFDF5;
+      color: #047857;
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .spec-card-top .detail-status-chip.pending {
+      background: #FFFBEB;
+      color: #B45309;
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .spec-card-top .spec-icon-btn {
+      width: 25px;
+      height: 25px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #fff;
+    }
+
+    .spec-card-top .spec-icon-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .spec-card-top .spec-icon-btn:hover {
+      background: #fff;
+      border-color: #fff;
+      color: var(--brand-crimson);
+    }
+
+    .spec-card-top .spec-icon-btn.danger:hover {
+      background: #FEE2E2;
+      border-color: #FEE2E2;
+      color: #B91C1C;
     }
 
     .spec-code-row {
@@ -1317,17 +1378,36 @@
           </button>
           <div class="nav-submenu">
             <div id="peopleAccordion" class="nav-sub-accordion open">
-              <button type="button" id="peopleAccordionBtn" class="nav-subitem nav-sub-toggle active-sub" title="People (10)" aria-expanded="true">
-                <svg class="sub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-                <span class="nav-sub-label" data-i18n="pillarPeople">People</span>
-                <span class="nav-sub-count">10</span>
-                <svg class="nav-sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-              </button>
+              <div class="nav-sub-row">
+                <a href="./people.html" class="nav-subitem active-sub" title="People (10)">
+                  <svg class="sub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                  <span class="nav-sub-label" data-i18n="pillarPeople">People</span>
+                  <span class="nav-sub-count">10</span>
+                </a>
+                <button type="button" id="peopleAccordionBtn" class="nav-sub-chevron-btn" aria-label="Toggle People submenu" aria-expanded="true">
+                  <svg class="nav-sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
               <div class="nav-sub-submenu">
                 <a href="./haken.html" class="nav-leaf-item active-leaf" title="Haken (派遣)">
                   <span class="nav-leaf-dot"></span>
                   <span class="nav-leaf-label" data-i18n="navHaken">Haken</span>
                   <span class="nav-sub-count">10</span>
+                </a>
+                <a href="./haken-v2.html" class="nav-leaf-item" title="Haken-v2 (派遣 V2)">
+                  <span class="nav-leaf-dot"></span>
+                  <span class="nav-leaf-label" data-i18n="navHakenV2">Haken-v2</span>
+                  <span class="nav-sub-count">10</span>
+                </a>
+                <a href="./haken-v3.html" class="nav-leaf-item" title="Haken-v3 (派遣 V3)">
+                  <span class="nav-leaf-dot"></span>
+                  <span class="nav-leaf-label" data-i18n="navHakenV3">Haken-v3</span>
+                  <span class="nav-sub-count">10</span>
+                </a>
+                <a href="./haken-empty.html" class="nav-leaf-item" title="Haken-empty (初回画面)">
+                  <span class="nav-leaf-dot"></span>
+                  <span class="nav-leaf-label" data-i18n="navHakenEmpty">Haken-empty</span>
+                  <span class="nav-sub-count">0</span>
                 </a>
                 <a href="./recruitment-partner.html" class="nav-leaf-item" title="Recruitment Partner (採用パートナー)">
                   <span class="nav-leaf-dot"></span>
@@ -1877,6 +1957,9 @@
         navRequirements: 'My Requirements',
         pillarPeople: 'People',
         navHaken: 'Haken',
+        navHakenV2: 'Haken-v2',
+        navHakenV3: 'Haken-v3',
+        navHakenEmpty: 'Haken-empty',
         navRecruitPartner: 'Recruitment Partner',
         pillarProject: 'Project',
         pillarProduct: 'Product',
@@ -1938,6 +2021,9 @@
         navRequirements: '案件管理',
         pillarPeople: 'ピープル',
         navHaken: '派遣 (Haken)',
+        navHakenV2: '派遣 v2 (Haken-v2)',
+        navHakenV3: '派遣 v3 (Haken-v3)',
+        navHakenEmpty: '派遣 (初回画面)',
         navRecruitPartner: '採用パートナー',
         pillarProject: 'プロジェクト',
         pillarProduct: 'プロダクト',
@@ -2303,15 +2389,11 @@
         return `
           <article class="spec-card ${isEditing ? 'is-editing' : ''} ${isNew ? 'just-added' : ''}">
             <div class="spec-card-top">
-              <div style="min-width:0;">
-                <div class="spec-code-row">
-                  <span class="spec-code">${escapeHtml(s.id)}</span>
-                  <span class="spec-div-badge">${escapeHtml(s.division)}</span>
-                  <button type="button" class="detail-status-chip ${ready ? 'ready' : 'pending'}" onclick="openRoleDetails('${s.id}')" title="Open Technical Skills & JD for this role">
-                    ${ready ? '✓ Skills & JD Ready' : '+ Add Skills & JD'}
-                  </button>
-                </div>
-                <h4 class="spec-title">${escapeHtml(s.title)}</h4>
+              <div class="spec-code-row" style="margin-bottom:0;">
+                <span class="spec-code">${escapeHtml(s.id)}</span>
+                <button type="button" class="detail-status-chip ${ready ? 'ready' : 'pending'}" onclick="openRoleDetails('${s.id}')" title="Open Technical Skills & JD for this role">
+                  ${ready ? '✓ Skills & JD Ready' : '+ Add Skills & JD'}
+                </button>
               </div>
               <div class="spec-card-actions">
                 <button type="button" class="spec-icon-btn" title="Edit specification" onclick="editSpec('${s.id}')">
@@ -2326,37 +2408,46 @@
               </div>
             </div>
 
-            <div class="spec-meta-grid">
-              <div class="spec-meta-item">
-                <span class="spec-meta-label">Experience</span>
-                <div class="spec-meta-val">${escapeHtml(s.experience)}</div>
-              </div>
-              <div class="spec-meta-item">
-                <span class="spec-meta-label">Duration</span>
-                <div class="spec-meta-val">${escapeHtml(s.duration)}</div>
-              </div>
-              <div class="spec-meta-item">
-                <span class="spec-meta-label">Start Date</span>
-                <div class="spec-meta-val mono">${escapeHtml(s.startDate)}</div>
-              </div>
-            </div>
-
-            <div class="spec-card-foot">
-              <div class="spec-tags">
-                <span class="spec-tag">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                  ${escapeHtml(s.location)}
-                </span>
-                <span class="spec-tag">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                  ${escapeHtml(s.language)}
-                </span>
+            <div class="spec-card-body">
+              <div>
+                <h4 class="spec-title">${escapeHtml(s.title)}</h4>
+                <div style="display:flex;justify-content:flex-end;margin-top:6px;">
+                  <span class="spec-div-badge">${escapeHtml(s.division)}</span>
+                </div>
               </div>
 
-              <div class="headcount-stepper" title="Adjust number of engineers">
-                <button type="button" class="hc-btn" aria-label="Decrease engineers" onclick="adjustHeadcount('${s.id}', -1)">−</button>
-                <span class="hc-val">${s.headcount} ${s.headcount === 1 ? 'Eng' : 'Engs'}</span>
-                <button type="button" class="hc-btn" aria-label="Increase engineers" onclick="adjustHeadcount('${s.id}', 1)">+</button>
+              <div class="spec-meta-grid">
+                <div class="spec-meta-item">
+                  <span class="spec-meta-label">Experience</span>
+                  <div class="spec-meta-val">${escapeHtml(s.experience)}</div>
+                </div>
+                <div class="spec-meta-item">
+                  <span class="spec-meta-label">Duration</span>
+                  <div class="spec-meta-val">${escapeHtml(s.duration)}</div>
+                </div>
+                <div class="spec-meta-item">
+                  <span class="spec-meta-label">Start Date</span>
+                  <div class="spec-meta-val mono">${escapeHtml(s.startDate)}</div>
+                </div>
+              </div>
+
+              <div class="spec-card-foot">
+                <div class="spec-tags">
+                  <span class="spec-tag">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    ${escapeHtml(s.location)}
+                  </span>
+                  <span class="spec-tag">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    ${escapeHtml(s.language)}
+                  </span>
+                </div>
+
+                <div class="headcount-stepper" title="Adjust number of engineers">
+                  <button type="button" class="hc-btn" aria-label="Decrease engineers" onclick="adjustHeadcount('${s.id}', -1)">−</button>
+                  <span class="hc-val">${s.headcount} ${s.headcount === 1 ? 'Eng' : 'Engs'}</span>
+                  <button type="button" class="hc-btn" aria-label="Increase engineers" onclick="adjustHeadcount('${s.id}', 1)">+</button>
+                </div>
               </div>
             </div>
           </article>
